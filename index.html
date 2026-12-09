@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediaVault | Personal Library Manager</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__container">
+        <div class="header__brand">
+          <h1 class="header__title">MediaVault</h1>
+          <p class="header__subtitle">Personal Library Manager</p>
+        </div>
+
+        <button type="button" class="header__button" id="add-media-btn">
+          Add Media
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="dashboard__container">
+        <section class="dashboard__intro" aria-labelledby="dashboard-title">
+          <h2 class="dashboard__title" id="dashboard-title">My Library</h2>
+          <p class="dashboard__description">
+            Manage your personal media collection.
+          </p>
+        </section>
+
+        <section class="stats" aria-labelledby="stats-title">
+          <h2 class="stats__title" id="stats-title">Collection Overview</h2>
+          <div class="stats__grid">
+            <div class="stats__card">
+              <p class="stats__value" id="total-media">0</p>
+              <p class="stats__label">Total Media</p>
+            </div>
+            <div class="stats__card">
+              <p class="stats__value" id="available-media">0</p>
+              <p class="stats__label">Available Media</p>
+            </div>
+            <div class="stats__card">
+              <p class="stats__value" id="checked-out-media">0</p>
+              <p class="stats__label">Checked Out Media</p>
+            </div>
+            <div class="stats__card">
+              <p class="stats__value" id="average-rating">—</p>
+              <p class="stats__label">Average Rating</p>
+            </div>
+          </div>
+        </section>
+        <section class="controls" aria-labelledby="controls-title">
+          <h2 class="controls__title" id="controls-title">Browse Collection</h2>
+          <div class="controls__container">
+            <div class="controls__search">
+              <label for="search-input" class="controls__label"
+                >Search Collection</label
+              >
+              <input
+                class="controls__input"
+                type="search"
+                id="search-input"
+                placeholder="Search by title or creator..."
+              />
+            </div>
+            <div class="controls__filter">
+              <label for="media-type-filter" class="controls__label"
+                >Media Type
+              </label>
+              <select id="media-type-filter" class="controls__select">
+                <option value="all">All Media</option>
+                <option value="book">Books</option>
+                <option value="movie">Movies</option>
+                <option value="cd">CDs</option>
+              </select>
+            </div>
+
+            <div class="controls__filter">
+              <label for="status-filter" class="controls__label"
+                >Checkout Status</label
+              >
+              <select id="status-filter" class="controls__select">
+                <option value="all">All Statuses</option>
+                <option value="available">Available</option>
+                <option value="checked-out">Checked Out</option>
+              </select>
+            </div>
+
+            <div class="controls__filter">
+              <label for="sort-filter" class="controls__label">Sort By</label>
+              <select id="sort-filter" class="controls__select">
+                <option value="title-asc">Title (A-Z)</option>
+                <option value="title-desc">Title (Z-A)</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="rating-asc">Lowest Rated</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="collection" aria-labelledby="collection-title">
+          <h2 class="collection__title" id="collection-title">
+            Media Collection
+          </h2>
+          <div class="collection__grid" id="media-grid"></div>
+          <div class="collection__empty" id="empty-state">
+            <h3 class="collection__empty-title">Your collection is empty</h3>
+            <p class="collection__empty-description">
+              Add your first book, movie, or CD to get started.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog
+      class="media-dialog"
+      id="media-dialog"
+      aria-labelledby="dialog-title"
+    >
+      <div class="media-dialog__header">
+        <h2 class="media-dialog__title" id="dialog-title">Add Media</h2>
+        <button
+          class="media-dialog__close"
+          id="close-dialog-btn"
+          type="button"
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+      </div>
+      <p class="media-dialog__description">
+        Add a new item to your personal collection.
+      </p>
+      <form class="media-form" id="media-form">
+        <div class="media-form__group">
+          <label for="media-type" class="media-form__label">Media Type</label>
+          <select
+            id="media-type"
+            class="media-form__select"
+            name="mediaType"
+            required
+          >
+            <option value="book">Book</option>
+            <option value="movie">Movie</option>
+            <option value="cd">CD</option>
+          </select>
+        </div>
+        <div class="media-form__group">
+          <label for="media-title" class="media-form__label">Title</label>
+          <input
+            type="text"
+            name="title"
+            class="media-form__input"
+            id="media-title"
+            placeholder="Enter media title"
+            required
+          />
+        </div>
+        <div class="media-form__dynamic-fields" id="dynamic-fields"></div>
+
+        <div class="media-form__actions">
+          <button
+            class="media-form__button media-form__button--secondary"
+            id="cancel-media-btn"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            class="media-form__button media-form__button--primary"
+            type="submit"
+          >
+            Add Media
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./js/app.js" type="module"></script>
+  </body>
+</html>
