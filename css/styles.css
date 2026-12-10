@@ -1,0 +1,137 @@
+:root {
+  /* ========================================
+     Color Tokens
+  ======================================== */
+
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-hover: #283548;
+  --color-accent: #22d3ee;
+  --color-accent-hover: #06b6d4;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --color-backdrop: rgba(0, 0, 0, 0.65);
+
+  /* Semantic Color Tokens */
+
+  --color-success: #4ade80;
+  --color-warning: #fb923c;
+  --color-rating: #facc15;
+  --color-danger: #f87171;
+
+  /* ========================================
+     Typography Tokens
+  ======================================== */
+
+  --font-family: 'Inter', Arial, sans-serif;
+
+  --font-size-xs: 1.2rem;
+  --font-size-sm: 1.4rem;
+  --font-size-base: 1.6rem;
+  --font-size-md: 2rem;
+  --font-size-lg: 2.4rem;
+  --font-size-xl: 3.2rem;
+  --font-size-2xl: 4rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* ========================================
+     Spacing Tokens
+  ======================================== */
+
+  --space-xs: 0.4rem;
+  --space-sm: 0.8rem;
+  --space-md: 1.6rem;
+  --space-lg: 2.4rem;
+  --space-xl: 3.2rem;
+  --space-2xl: 4.8rem;
+  --space-3xl: 6.4rem;
+
+  /* ========================================
+     Border Radius Tokens
+  ======================================== */
+
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.2rem;
+  --radius-xl: 1.6rem;
+  --radius-full: 9999px;
+
+  /* ========================================
+     Shadow Tokens
+  ======================================== */
+
+  --shadow-sm: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.3);
+  --shadow-accent: 0 0 1.6rem rgba(34, 211, 238, 0.15);
+
+  /* ========================================
+     Layout Tokens
+  ======================================== */
+
+  --container-width: 128rem;
+  --dialog-width: 56rem;
+  --input-height: 4.4rem;
+  --button-height: 4.4rem;
+
+  /* ========================================
+     Transition Tokens
+  ======================================== */
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* ========================================
+     Accessibility Tokens
+  ======================================== */
+
+  --focus-color: var(--color-accent);
+  --focus-width: 0.2rem;
+  --focus-offset: 0.4rem;
+}
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-offset);
+}
